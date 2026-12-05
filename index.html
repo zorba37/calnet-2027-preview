@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    // 화면이 넓으면(PC) PC 페이지로. ?view=mobile 을 붙이면 강제로 모바일 화면
+    (function () {
+      var q = location.search;
+      if (q.indexOf("view=mobile") < 0 && (q.indexOf("view=pc") >= 0 || !matchMedia("(max-width: 760px)").matches)) location.replace("pc/index.html" + q + location.hash);
+    })();
+  </script>
+
+  <title>2027 칼넷 순장 컨벤션 | 참가 신청</title>
+  <meta name="description" content="공동체의 심장, 평신도 지도자여 다시 힘차게 박동하라! 2027 칼넷 순장 컨벤션 참가 신청과 선택강의 신청" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2027 칼넷 순장 컨벤션" />
+  <meta property="og:description" content="공동체의 심장, 평신도 지도자여 다시 힘차게 박동하라! 참가 신청 · 선택강의 신청" />
+
+  <link rel="icon" href="assets/calnet-logo.png" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="stylesheet" href="styles.css?v=6" />
+</head>
+<body>
+  <!-- 상단 바 -->
+  <header class="topbar" id="top">
+    <div class="wrap topbar__inner">
+      <a href="#top" class="brand" aria-label="칼넷 순장 컨벤션 처음으로">
+        <img src="assets/calnet-logo.png" alt="CAL-NET" class="brand__logo" />
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="#about">소개</a>
+        <a href="#program">프로그램</a>
+        <a href="#lectures">선택강의</a>
+        <a href="#info">안내</a>
+      </nav>
+      <a href="#apply" class="btn btn--red btn--sm">참가 신청</a>
+    </div>
+  </header>
+
+  <!-- 임시 내용 알림 -->
+  <div class="draft-banner" data-show-if="isDraft">
+    <div class="wrap">
+      <strong>임시 시안</strong> 일정은 2027 일정표 기준이며, 날짜·주제·선택강의 목록은 2025년 컨벤션을 참고한 예시입니다. 확정되면 바뀝니다.
+    </div>
+  </div>
+
+  <!-- 첫 화면 -->
+  <section class="hero" id="home">
+    <div class="hero__bg" aria-hidden="true">
+      <svg class="pulse" viewBox="0 0 1200 200" preserveAspectRatio="none">
+        <path class="pulse__base" d="M0 120 H380 L410 120 L430 60 L455 175 L480 20 L505 150 L525 120 H700 L720 120 L735 90 L752 140 L770 120 H1200" />
+        <path class="pulse__line" d="M0 120 H380 L410 120 L430 60 L455 175 L480 20 L505 150 L525 120 H700 L720 120 L735 90 L752 140 L770 120 H1200" />
+      </svg>
+      <span class="dot dot--red"></span>
+      <span class="dot dot--blue"></span>
+    </div>
+    <div class="wrap hero__inner">
+      <p class="hero__eyebrow" data-bind="eyebrow"></p>
+      <h1 class="hero__title">
+        <span class="hero__year" data-bind="year"></span>
+        <span data-bind="titleMain"></span>
+      </h1>
+      <p class="hero__theme" data-bind="themeHtml"></p>
+      <ul class="hero__meta">
+        <li><span class="ico">📅</span><span data-bind="dateText"></span></li>
+        <li><span class="ico">📍</span><span data-bind="venueText"></span></li>
+      </ul>
+      <div class="countdown" data-show-if="dateConfirmed">
+        <div><b data-cd="d">0</b><span>일</span></div>
+        <div><b data-cd="h">0</b><span>시간</span></div>
+        <div><b data-cd="m">0</b><span>분</span></div>
+      </div>
+      <div class="hero__cta">
+        <a href="#apply" class="btn btn--red btn--lg">교회 단체 신청하기</a>
+        <a href="#lectures" class="btn btn--ghost btn--lg">선택강의 보기</a>
+      </div>
+    </div>
+    <a href="#about" class="scroll-hint" aria-label="다음 페이지로">⌄</a>
+  </section>
+
+  <!-- 소개 -->
+  <section class="section" id="about">
+    <div class="wrap about">
+      <div class="about__text">
+        <p class="kicker">ABOUT</p>
+        <h2 class="h2">다시 뛰는 심장,<br />순장이 살아야 공동체가 삽니다</h2>
+        <p data-bind="aboutText"></p>
+        <blockquote class="verse">
+          <p data-bind="verseText"></p>
+          <cite data-bind="verseRef"></cite>
+        </blockquote>
+      </div>
+      <div class="about__stats">
+        <div class="stat"><b data-bind="statPeople"></b><span>지난 컨벤션 참석자</span></div>
+        <div class="stat"><b data-bind="statLectures"></b><span>선택강의</span></div>
+        <div class="stat"><b>1999</b><span>칼넷 결성</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 프로그램: 한 화면 시간표 -->
+  <section class="section section--tint section--fit" id="program">
+    <div class="wrap">
+      <p class="kicker">PROGRAM</p>
+      <h2 class="h2">하루 일정</h2>
+      <div class="timetable" data-render="timeline"></div>
+    </div>
+  </section>
+
+  <!-- 주제 특강 · 특별 공연: 한 화면 -->
+  <section class="section section--fit" id="speakers">
+    <div class="wrap">
+      <p class="kicker">SPEAKERS</p>
+      <h2 class="h2">주제 특강과 특별 공연</h2>
+      <div class="speakers" data-render="speakers"></div>
+    </div>
+  </section>
+
+  <!-- 선택강의: 간단 목록 + 팝업 상세 -->
+  <section class="section section--navy section--fit" id="lectures">
+    <div class="wrap">
+      <p class="kicker kicker--light">ELECTIVE LECTURES</p>
+      <h2 class="h2">선택강의</h2>
+      <p class="lead" data-bind="lectureLead"></p>
+      <div class="tabs" role="tablist" data-render="tabs"></div>
+      <ul class="lecture-list" data-render="lectures"></ul>
+      <p class="lecture-note">강의를 누르면 자세한 내용이 열립니다.</p>
+    </div>
+  </section>
+
+  <!-- 신청 -->
+  <section class="section section--tint" id="apply">
+    <div class="wrap wrap--narrow">
+      <form id="applyForm" class="form" novalidate>
+      <div class="form-page" id="apply-info">
+      <p class="kicker">REGISTRATION</p>
+      <h2 class="h2">참가 신청</h2>
+      <p class="lead lead--dark">교회별로 한 번에 신청하세요. 총 인원과 <b>강의별 인원</b>만 적으면 됩니다. 정하지 못한 인원은 <b>미정</b>으로 두셔도 됩니다.</p>
+
+      <div class="demo-note" data-show-if="demoMode">
+        ⚠️ 시험 모드입니다. 지금 신청하면 이 브라우저에만 저장되고, 실제로 접수되지 않습니다.
+      </div>
+
+        <fieldset class="card">
+          <legend class="card__title"><span class="step">1</span>교회와 신청 대표자</legend>
+          <div class="grid2">
+            <label class="field">
+              <span>교회명 <i>*</i></span>
+              <input name="church" required placeholder="예) 새로남교회" />
+            </label>
+            <label class="field">
+              <span>지역 <i>*</i></span>
+              <select name="region" required data-render="regions"></select>
+            </label>
+            <label class="field">
+              <span>대표자 이름 <i>*</i></span>
+              <input name="repName" required placeholder="홍길동" />
+            </label>
+            <label class="field">
+              <span>대표자 직분 <i>*</i></span>
+              <select name="repRole" required data-render="roles"></select>
+            </label>
+            <label class="field">
+              <span>대표자 연락처 <i>*</i></span>
+              <input name="repPhone" required inputmode="tel" placeholder="010-0000-0000" />
+            </label>
+            <label class="field">
+              <span>이메일 <small>(선택)</small></span>
+              <input name="repEmail" type="email" placeholder="name@example.com" />
+            </label>
+          </div>
+        </fieldset>
+
+        <p class="page-next">아래로 넘기면 강의별 인원을 적습니다 ⌄</p>
+      </div>
+
+      <!-- 주제 강의마다 한 페이지 (app.js가 만듭니다) -->
+      <div id="sessionPages"></div>
+
+      <div class="form-page" id="apply-confirm">
+        <fieldset class="card">
+          <legend class="card__title"><span class="step" data-confirm-step>4</span>확인</legend>
+          <div class="summary" id="summary"></div>
+          <label class="field">
+            <span>문의·요청 사항 <small>(선택)</small></span>
+            <textarea name="memo" rows="3" placeholder="휠체어 이용, 늦게 도착 등 알려 주실 내용"></textarea>
+          </label>
+          <div class="consent">
+            <label class="check">
+              <input type="checkbox" name="consent" required />
+              <span><b>[필수]</b> 개인정보 수집·이용에 동의합니다.</span>
+            </label>
+            <details>
+              <summary>내용 보기</summary>
+              <ul>
+                <li>수집 항목: 교회명, 지역, 대표자 이름·직분·연락처·이메일, 참가 인원, 강의별 신청 인원</li>
+                <li>이용 목적: 컨벤션 참가 접수, 강의실 준비, 행사 안내 연락</li>
+                <li>보관 기간: 행사 종료 후 6개월 이내 파기</li>
+                <li>동의하지 않으실 수 있으나, 이 경우 신청할 수 없습니다.</li>
+              </ul>
+            </details>
+          </div>
+        </fieldset>
+
+        <p class="form-error" id="formError" role="alert"></p>
+        <button type="submit" class="btn btn--red btn--block btn--lg" id="submitBtn">신청서 제출</button>
+      </div>
+      </form>
+
+      <div class="done card form-page" id="done" hidden>
+        <div class="done__icon">✓</div>
+        <h3>신청이 접수되었습니다</h3>
+        <p id="doneText"></p>
+        <p class="hint">신청 번호 <b id="doneId"></b> · 수정하실 때는 문의처로 연락해 주세요.</p>
+        <button type="button" class="btn btn--line" id="again">다른 교회 신청하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 안내 -->
+  <section class="section" id="info">
+    <div class="wrap">
+      <p class="kicker">INFORMATION</p>
+      <h2 class="h2">참가 안내</h2>
+      <div class="info-grid" data-render="info"></div>
+      <div class="faq" data-render="faq"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <img src="assets/calnet-logo.png" alt="CAL-NET" class="footer__logo" />
+      <div>
+        <p><b>제자훈련 목회자 네트워크 칼넷(CAL-NET)</b><br />Called to Awaken the Laity-Network</p>
+        <p data-bind="contactText"></p>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#apply" class="fab btn btn--red">참가 신청</a>
+
+  <!-- 페이지 위치 점 (모바일) -->
+  <nav class="pager" aria-label="페이지 이동" id="pager"></nav>
+
+  <!-- 선택강의 팝업 -->
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet__head">
+      <h3 id="sheetTitle"></h3>
+      <button type="button" class="sheet__close" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet__body" id="sheetBody"></div>
+  </dialog>
+
+  <script src="config.js?v=6"></script>
+  <script src="app.js?v=6"></script>
+</body>
+</html>
